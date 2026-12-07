@@ -1,35 +1,57 @@
 # Proyecto SRI · Google Colab
 
-Análisis de las ventas y compras declaradas al **Servicio de Rentas Internas (SRI)** en el formulario 104 (IVA), con énfasis en la provincia del **Guayas**, 2023–2025, aplicando la metodología **CRISP-DM**.
+**Compras y ventas de las empresas comerciales de la provincia Guayas reportadas en el SRI, 2023–2025: minería de datos con la metodología CRISP-DM**
 
 **Universidad Técnica de Machala** · Inteligencia de Negocios · 7.º semestre "A"
 **Docente:** Ing. Bertha Eugenia Mazón Olivo, Mg.
 **Integrantes:** Amangandi Maldonado Alex Moises · Carreño Ramón Pedro Jeanpierre · Olmedo Chica Rodrigo Isaac · Valarezo Guamán Kevin Elian
 
-## Cuadernos
+## Alcance
 
-| Cuaderno | Contenido | Abrir |
-|---|---|---|
-| `01_CRISP_DM_SRI_Guayas.ipynb` | Las 6 fases de CRISP-DM: comprensión del negocio, comprensión de los datos, preparación (limpieza, imputación, correlación), modelado (regresiones lineales y series de tiempo), evaluación y despliegue (series de tiempo, barras, mapas) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/01_CRISP_DM_SRI_Guayas.ipynb) |
-| `02_Dashboard_SRI.ipynb` | Dashboard interactivo con filtros por provincia, cantón, sector, fechas e indicador; usa los datos que prepara el cuaderno 01 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/02_Dashboard_SRI.ipynb) |
+Es el mismo alcance del artículo del primer parcial (data marts con HEFESTO, PostgreSQL, Pentaho y Power BI):
 
-En Colab: *Entorno de ejecución → Ejecutar todo*. No hace falta subir archivos, porque los datos se descargan de este repositorio.
+- **Provincia:** Guayas, sus 25 cantones.
+- **Sector:** G de la CIIU 4.0, comercio al por mayor y al por menor.
+- **Período:** enero 2023 – diciembre 2025.
+- **Registros:** 900, uno por cantón y mes.
+
+Los montos están en **UP** (unidad publicada por el SRI), en valores nominales. El cuaderno 01 reproduce los **33 valores** de la Tabla 18 del artículo.
+
+## Cuadernos (ejecutar en este orden)
+
+| N.º | Cuaderno | Contenido | Abrir |
+|---|---|---|---|
+| 01 | `01_CRISP_DM_SRI_Guayas.ipynb` | Las 6 fases de CRISP-DM: preguntas P1–P16, comprensión y preparación de los datos (limpieza, imputación, correlación, atípicos), regresión lineal, series de tiempo y pronóstico 2026, y despliegue (series, barras, mapas de los cantones de Guayas) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/01_CRISP_DM_SRI_Guayas.ipynb) |
+| 02 | `02_No_Supervisado_SRI.ipynb` | **Aprendizaje no supervisado:** segmentación de los 25 cantones (K-Means, jerárquico, DBSCAN, Gaussian Mixture, PCA) y meses anómalos (Isolation Forest) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/02_No_Supervisado_SRI.ipynb) |
+| 03 | `03_Supervisado_Clasificacion_SRI.ipynb` | **Aprendizaje supervisado, clasificación:** riesgo de que las ventas de un cantón caigan frente al mismo mes del año anterior (7 algoritmos, SMOTE, GridSearchCV, riesgo para enero de 2026) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/03_Supervisado_Clasificacion_SRI.ipynb) |
+| 04 | `04_Supervisado_Regresion_SRI.ipynb` | **Aprendizaje supervisado, regresión:** ventas esperadas de cada cantón en cada mes (10 algoritmos, incluido SVR) y alertas de control de 2025 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/04_Supervisado_Regresion_SRI.ipynb) |
+| 05 | `05_Dashboard_SRI.ipynb` | **Dashboard interactivo:** filtros por cantón, fechas e indicador; vistas rápidas P1–P16; mapa de Guayas y resultados de los modelos | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/05_Dashboard_SRI.ipynb) |
+
+**En Colab:** *Entorno de ejecución → Ejecutar todo*. No hace falta subir archivos: los datos se descargan de este repositorio. Como las salidas de cada cuaderno ya están en `datos/procesados/`, cualquier cuaderno se puede abrir y ejecutar por separado.
 
 ## Estructura
 
 ```
 datos/
-  sri/          CSV originales del SRI 2023, 2024 y 2025 + diccionario de datos
-  geo/          límites de provincias y cantones del Ecuador (con los nombres del SRI)
-  procesados/   salidas del cuaderno 01 que usa el dashboard
-notebooks/      cuadernos 01 y 02
+  sri/          CSV originales del SRI 2023, 2024 y 2025 y el diccionario de datos
+  geo/          límites de los cantones (guayas_cantones.geojson) y archivos del Ecuador de los que se obtiene
+  procesados/   salidas de los cuadernos:
+                  guayas_g_limpio.csv            900 registros limpios (cuaderno 01)
+                  serie_mensual_guayas_g.csv     serie mensual de ventas (01)
+                  pronostico_guayas_g_2026.csv   pronóstico 2026, modelos A y B (01)
+                  cantones_segmentos.csv         perfil y segmento de cada cantón (02)
+                  anomalias_guayas_g.csv         meses anómalos 2024–2025 (02)
+                  clasificacion_prueba_2025.csv  predicciones de la prueba 2025 (03)
+                  riesgo_caida_enero_2026.csv    riesgo de caída por cantón (03)
+                  regresion_control_2025.csv     ventas reales y esperadas 2025 (04)
+notebooks/      cuadernos 01 a 05
 herramientas/   preparar_geo.py (une los límites geográficos con los nombres del SRI)
 ```
 
 ## Fuentes de datos
 
-- **SRI, Ventas y compras (formulario 104)**, Datos Abiertos Ecuador, licencia CC-BY-4.0: <https://datosabiertos.gob.ec/dataset/?organization=sri-servicio-de-rentas-internas>. Los CSV son copias exactas de la edición del 4/10/2026, y el cuaderno lo verifica con su huella SHA-256.
-- **geoBoundaries** (Runfola et al., 2020): provincias (CC0 1.0) y cantones (INEC / OCHA ROLAC, CC BY 3.0 IGO).
+- **SRI, Ventas y compras (formulario 104)**, Portal de Datos Abiertos Ecuador, licencia CC-BY-4.0: <https://datosabiertos.gob.ec/dataset/?organization=sri-servicio-de-rentas-internas>. Los CSV son copias exactas de la edición descargada el 4/10/2026; el cuaderno 01 lo verifica con su huella SHA-256.
+- **geoBoundaries** (Runfola et al., 2020): provincias (CC0 1.0) y cantones del Ecuador (INEC / OCHA ROLAC, CC BY 3.0 IGO). `herramientas/preparar_geo.py` extrae de ellos los 25 cantones de Guayas.
 
 ## Requisitos (si se ejecuta fuera de Colab)
 

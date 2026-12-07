@@ -9,6 +9,8 @@ Qué hace:
   1. Agrega a cada provincia la propiedad PROVINCIA con el nombre que usa el SRI (p. ej. "LOS RIOS").
   2. Agrega a cada cantón la provincia a la que pertenece (por posición geográfica) y su nombre SRI.
   3. Redondea las coordenadas a 4 decimales (~11 m) para reducir el tamaño de los archivos.
+  4. Guarda aparte los 25 cantones de Guayas (más la zona no delimitada El Piedrero), que son los
+     que usan los cuadernos: datos/geo/guayas_cantones.geojson.
 
 Uso (desde la raíz del repositorio):  python herramientas/preparar_geo.py
 """
@@ -105,8 +107,12 @@ for f in cant["features"]:
 for nombre, g in [("ecuador_provincias.geojson", prov), ("ecuador_cantones.geojson", cant)]:
     (GEO / nombre).write_text(json.dumps(g, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
+guayas = {**cant, "features": [f for f in cant["features"] if f["properties"]["PROVINCIA"] == "GUAYAS"]}
+(GEO / "guayas_cantones.geojson").write_text(json.dumps(guayas, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
 enlazados = {(f["properties"]["PROVINCIA"], f["properties"]["CANTON"]) for f in cant["features"]}
 faltan = [f"{p}/{c}" for p, c in pares.itertuples(index=False) if (p, c) not in enlazados and p != "ND"]
 print("Provincias:", len(prov["features"]), "| cantones:", len(cant["features"]))
+print("Cantones de Guayas:", len(guayas["features"]))
 print("Cantones del mapa sin datos en el SRI:", sin_datos)
 print("Cantones del SRI sin polígono:", faltan)
