@@ -17,15 +17,23 @@ Es el mismo alcance del artículo del primer parcial (data marts con HEFESTO, Po
 
 Los montos están en **UP** (unidad publicada por el SRI), en valores nominales. El cuaderno 01 reproduce los **33 valores** de la Tabla 18 del artículo.
 
+## Tipo de aprendizaje: supervisado
+
+El proyecto usa **aprendizaje supervisado**. Las dos decisiones de la organización destinataria (Cámara de Comercio de Guayaquil) tienen una respuesta que se puede comprobar en los datos:
+
+- **¿Caerán las ventas de un cantón frente al mismo mes del año anterior?** → clasificación.
+- **¿Cuánto debería vender un cantón en un mes?** → regresión.
+
+Los modelos se entrenan con 2024 y se evalúan con 2025, un año que no vieron. El aprendizaje no supervisado solo podría agrupar 25 cantones, y esos grupos no se pueden validar contra un resultado conocido.
+
 ## Cuadernos (ejecutar en este orden)
 
 | N.º | Cuaderno | Contenido | Abrir |
 |---|---|---|---|
-| 01 | `01_CRISP_DM_SRI_Guayas.ipynb` | Las 6 fases de CRISP-DM: preguntas P1–P16, comprensión y preparación de los datos (limpieza, imputación, correlación, atípicos), regresión lineal, series de tiempo y pronóstico 2026, y despliegue (series, barras, mapas de los cantones de Guayas) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/01_CRISP_DM_SRI_Guayas.ipynb) |
-| 02 | `02_No_Supervisado_SRI.ipynb` | **Aprendizaje no supervisado:** segmentación de los 25 cantones (K-Means, jerárquico, DBSCAN, Gaussian Mixture, PCA) y meses anómalos (Isolation Forest) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/02_No_Supervisado_SRI.ipynb) |
-| 03 | `03_Supervisado_Clasificacion_SRI.ipynb` | **Aprendizaje supervisado, clasificación:** riesgo de que las ventas de un cantón caigan frente al mismo mes del año anterior (7 algoritmos, SMOTE, GridSearchCV, riesgo para enero de 2026) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/03_Supervisado_Clasificacion_SRI.ipynb) |
-| 04 | `04_Supervisado_Regresion_SRI.ipynb` | **Aprendizaje supervisado, regresión:** ventas esperadas de cada cantón en cada mes (10 algoritmos, incluido SVR) y alertas de control de 2025 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/04_Supervisado_Regresion_SRI.ipynb) |
-| 05 | `05_Dashboard_SRI.ipynb` | **Dashboard interactivo:** filtros por cantón, fechas e indicador; vistas rápidas P1–P16; mapa de Guayas y resultados de los modelos | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/05_Dashboard_SRI.ipynb) |
+| 01 | `01_CRISP_DM_SRI_Guayas.ipynb` | Las 6 fases de CRISP-DM: preguntas P1–P14, comprensión y preparación de los datos (limpieza, imputación, correlación, atípicos), regresión lineal, series de tiempo y pronóstico 2026, y despliegue (series, barras, mapas de los cantones de Guayas) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/01_CRISP_DM_SRI_Guayas.ipynb) |
+| 02 | `02_Supervisado_Clasificacion_SRI.ipynb` | **Clasificación:** riesgo de que las ventas de un cantón caigan frente al mismo mes del año anterior (7 algoritmos, SMOTE, GridSearchCV, riesgo para enero de 2026) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/02_Supervisado_Clasificacion_SRI.ipynb) |
+| 03 | `03_Supervisado_Regresion_SRI.ipynb` | **Regresión:** ventas esperadas de cada cantón en cada mes (10 algoritmos, incluido SVR, regla de una desviación estándar, GridSearchCV) y alertas de control de 2025 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/03_Supervisado_Regresion_SRI.ipynb) |
+| 04 | `04_Dashboard_SRI.ipynb` | **Dashboard interactivo:** filtros por cantón, fechas e indicador; vistas rápidas P1–P14; mapa de Guayas y resultados de los dos modelos | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/04_Dashboard_SRI.ipynb) |
 
 **En Colab:** *Entorno de ejecución → Ejecutar todo*. No hace falta subir archivos: los datos se descargan de este repositorio. Como las salidas de cada cuaderno ya están en `datos/procesados/`, cualquier cuaderno se puede abrir y ejecutar por separado.
 
@@ -39,12 +47,10 @@ datos/
                   guayas_g_limpio.csv            900 registros limpios (cuaderno 01)
                   serie_mensual_guayas_g.csv     serie mensual de ventas (01)
                   pronostico_guayas_g_2026.csv   pronóstico 2026, modelos A y B (01)
-                  cantones_segmentos.csv         perfil y segmento de cada cantón (02)
-                  anomalias_guayas_g.csv         meses anómalos 2024–2025 (02)
-                  clasificacion_prueba_2025.csv  predicciones de la prueba 2025 (03)
-                  riesgo_caida_enero_2026.csv    riesgo de caída por cantón (03)
-                  regresion_control_2025.csv     ventas reales y esperadas 2025 (04)
-notebooks/      cuadernos 01 a 05
+                  clasificacion_prueba_2025.csv  predicciones de la prueba 2025 (02)
+                  riesgo_caida_enero_2026.csv    riesgo de caída por cantón (02)
+                  regresion_control_2025.csv     ventas reales y esperadas 2025 (03)
+notebooks/      cuadernos 01 a 04
 herramientas/   preparar_geo.py (une los límites geográficos con los nombres del SRI)
 ```
 

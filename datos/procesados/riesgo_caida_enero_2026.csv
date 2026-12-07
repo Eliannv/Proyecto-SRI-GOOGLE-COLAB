@@ -1,26 +1,26 @@
-CANTON,CANTON_N,SEGMENTO,NOMBRE_SEGMENTO,PROB_CAIDA
-SIMON BOLIVAR,Simón Bolívar,3,Agrícolas en expansión,0.5061329365079366
-NARANJAL,Naranjal,3,Agrícolas en expansión,0.45037698412698435
-EL TRIUNFO,El Triunfo,3,Agrícolas en expansión,0.4486762265512266
-ISIDRO AYORA,Isidro Ayora,5,Pequeños de venta gravada,0.44482882395382395
-SANTA LUCIA,Santa Lucía,4,Rezagados con caídas frecuentes,0.4125198412698414
-BALAO,Balao,3,Agrícolas en expansión,0.3884801587301587
-LOMAS DE SARGENTILLO,Lomas de Sargentillo,4,Rezagados con caídas frecuentes,0.36782539682539683
-SAN JACINTO DE YAGUACHI,Yaguachi,2,Exportadores con compras altas,0.3531607142857143
-BALZAR,Balzar,3,Agrícolas en expansión,0.3246911976911977
-MILAGRO,Milagro,4,Rezagados con caídas frecuentes,0.31894913419913423
-COLIMES,Colimes,4,Rezagados con caídas frecuentes,0.28608333333333325
-DURAN,Durán,1,Núcleo metropolitano,0.24742857142857147
-CORONEL MARCELINO MARIDUEÑA,Crnel. M. Maridueña,4,Rezagados con caídas frecuentes,0.24360317460317457
-NOBOL,Nobol,5,Pequeños de venta gravada,0.2401011904761905
-NARANJITO,Naranjito,5,Pequeños de venta gravada,0.24009920634920634
-EL EMPALME,El Empalme,3,Agrícolas en expansión,0.20455753968253976
-PALESTINA,Palestina,3,Agrícolas en expansión,0.2017797619047619
-ALFREDO BAQUERIZO MORENO,A. Baquerizo Moreno,5,Pequeños de venta gravada,0.1966805555555556
-GENERAL ANTONIO ELIZALDE,Gral. A. Elizalde,5,Pequeños de venta gravada,0.14494047619047618
-PLAYAS,Playas,2,Exportadores con compras altas,0.11121969696969697
-PEDRO CARBO,Pedro Carbo,5,Pequeños de venta gravada,0.10441865079365079
-DAULE,Daule,1,Núcleo metropolitano,0.09013690476190474
-SALITRE,Salitre,5,Pequeños de venta gravada,0.08896031746031746
-SAMBORONDON,Samborondón,1,Núcleo metropolitano,0.08397023809523808
-GUAYAQUIL,Guayaquil,1,Núcleo metropolitano,0.06660912698412699
+CANTON,CANTON_N,GRUPO,PROB_CAIDA
+SIMON BOLIVAR,Simón Bolívar,Resto (22 cantones),0.5061329365079366
+NARANJAL,Naranjal,Resto (22 cantones),0.45037698412698435
+EL TRIUNFO,El Triunfo,Resto (22 cantones),0.4486762265512266
+ISIDRO AYORA,Isidro Ayora,Resto (22 cantones),0.44482882395382395
+SANTA LUCIA,Santa Lucía,Resto (22 cantones),0.4125198412698414
+BALAO,Balao,Resto (22 cantones),0.3884801587301587
+LOMAS DE SARGENTILLO,Lomas de Sargentillo,Resto (22 cantones),0.36782539682539683
+SAN JACINTO DE YAGUACHI,Yaguachi,Resto (22 cantones),0.3531607142857143
+BALZAR,Balzar,Resto (22 cantones),0.3246911976911977
+MILAGRO,Milagro,Resto (22 cantones),0.31894913419913423
+COLIMES,Colimes,Resto (22 cantones),0.28608333333333325
+DURAN,Durán,Durán y Samborondón,0.24742857142857147
+CORONEL MARCELINO MARIDUEÑA,Crnel. M. Maridueña,Resto (22 cantones),0.24360317460317457
+NOBOL,Nobol,Resto (22 cantones),0.2401011904761905
+NARANJITO,Naranjito,Resto (22 cantones),0.24009920634920634
+EL EMPALME,El Empalme,Resto (22 cantones),0.20455753968253976
+PALESTINA,Palestina,Resto (22 cantones),0.2017797619047619
+ALFREDO BAQUERIZO MORENO,A. Baquerizo Moreno,Resto (22 cantones),0.1966805555555556
+GENERAL ANTONIO ELIZALDE,Gral. A. Elizalde,Resto (22 cantones),0.14494047619047618
+PLAYAS,Playas,Resto (22 cantones),0.11121969696969697
+PEDRO CARBO,Pedro Carbo,Resto (22 cantones),0.10441865079365079
+DAULE,Daule,Resto (22 cantones),0.09013690476190474
+SALITRE,Salitre,Resto (22 cantones),0.08896031746031746
+SAMBORONDON,Samborondón,Durán y Samborondón,0.08397023809523808
+GUAYAQUIL,Guayaquil,Guayaquil,0.06660912698412699
