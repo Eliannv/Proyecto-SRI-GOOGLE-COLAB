@@ -26,6 +26,12 @@ El proyecto usa **aprendizaje supervisado**. Las dos decisiones de la organizaci
 
 Los modelos se entrenan con 2024 y se evalúan con 2025, un año que no vieron. El aprendizaje no supervisado solo podría agrupar 25 cantones, y esos grupos no se pueden validar contra un resultado conocido.
 
+## Técnica de asociación (cuaderno 05)
+
+Como complemento descriptivo, el cuaderno 05 aplica **reglas de asociación con el algoritmo Apriori**. Cada transacción es un cantón en un mes (575), y sus ítems son 8 condiciones tomadas de los indicadores del artículo (K1, K2, I4, tamaño, trimestre, importaciones y tarifa 0 %). Programa paso a paso las fórmulas de **soporte, confianza, lift, leverage, convicción y mejora** y el propio algoritmo Apriori, y comprueba los resultados con `mlxtend` (Apriori y FP-Growth). Las reglas se buscan con 2024 y se comprueban con 2025.
+
+Resultado principal: cuando las compras de un cantón caen frente al año anterior, sus ventas también caen en el 64,9 % de los casos, 2,8 veces la probabilidad general (lift 2,83).
+
 ## Cuadernos (ejecutar en este orden)
 
 | N.º | Cuaderno | Contenido | Abrir |
@@ -34,6 +40,7 @@ Los modelos se entrenan con 2024 y se evalúan con 2025, un año que no vieron. 
 | 02 | `02_Supervisado_Clasificacion_SRI.ipynb` | **Clasificación:** riesgo de que las ventas de un cantón caigan frente al mismo mes del año anterior (7 algoritmos, SMOTE, GridSearchCV, riesgo para enero de 2026) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/02_Supervisado_Clasificacion_SRI.ipynb) |
 | 03 | `03_Supervisado_Regresion_SRI.ipynb` | **Regresión:** ventas esperadas de cada cantón en cada mes (10 algoritmos, incluido SVR, regla de una desviación estándar, GridSearchCV) y alertas de control de 2025 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/03_Supervisado_Regresion_SRI.ipynb) |
 | 04 | `04_Dashboard_SRI.ipynb` | **Dashboard interactivo:** filtros por cantón, fechas e indicador; vistas rápidas P1–P14; mapa de Guayas y resultados de los dos modelos | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/04_Dashboard_SRI.ipynb) |
+| 05 | `05_Asociacion_SRI.ipynb` | **Técnica de asociación:** reglas de asociación con Apriori, fórmulas de soporte, confianza, lift, leverage, convicción y mejora; comprobación con mlxtend y estabilidad 2024 → 2025 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/05_Asociacion_SRI.ipynb) |
 
 **En Colab:** *Entorno de ejecución → Ejecutar todo*. No hace falta subir archivos: los datos se descargan de este repositorio. Como las salidas de cada cuaderno ya están en `datos/procesados/`, cualquier cuaderno se puede abrir y ejecutar por separado.
 
@@ -50,7 +57,8 @@ datos/
                   clasificacion_prueba_2025.csv  predicciones de la prueba 2025 (02)
                   riesgo_caida_enero_2026.csv    riesgo de caída por cantón (02)
                   regresion_control_2025.csv     ventas reales y esperadas 2025 (03)
-notebooks/      cuadernos 01 a 04
+                  reglas_asociacion_guayas_g.csv reglas de asociación seleccionadas (05)
+notebooks/      cuadernos 01 a 05
 herramientas/   preparar_geo.py (une los límites geográficos con los nombres del SRI)
 ```
 

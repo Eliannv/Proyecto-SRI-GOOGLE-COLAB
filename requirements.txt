@@ -9,3 +9,5 @@ statsmodels
 squarify
 plotly
 ipywidgets
+mlxtend
+networkx
