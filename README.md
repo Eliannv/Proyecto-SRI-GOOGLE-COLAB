@@ -32,6 +32,15 @@ Como complemento descriptivo, el cuaderno 05 aplica **reglas de asociación con 
 
 Resultado principal: cuando las compras de un cantón caen frente al año anterior, sus ventas también caen en el 64,9 % de los casos, 2,8 veces la probabilidad general (lift 2,83).
 
+## Prácticas de la asignatura
+
+| Práctica | Cuaderno | Contenido | Abrir |
+|---|---|---|---|
+| 7.3-06 | `06_Practica6_Mineria_Descriptiva_SRI.ipynb` | **Aprendizaje no supervisado:** correlación de Pearson, Kendall y Spearman; clustering jerárquico, K-means, K-medoids y DBSCAN; componentes principales y reglas de asociación con los 21 sectores económicos de Guayas | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/06_Practica6_Mineria_Descriptiva_SRI.ipynb) |
+| 7.3-07 | `07_Practica7_Mineria_Predictiva_SRI.ipynb` | **Aprendizaje supervisado:** clasificación del riesgo de caída de ventas con 8 modelos en Python y 2 en R, comparación de métricas, modelo empaquetado (.pkl) y ejemplos de predicción | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/07_Practica7_Mineria_Predictiva_SRI.ipynb) |
+
+Son cuadernos independientes: cada uno se abre en Colab y se ejecuta completo con *Entorno de ejecución → Ejecutar todo*.
+
 ## Cuadernos (ejecutar en este orden)
 
 | N.º | Cuaderno | Contenido | Abrir |
@@ -58,7 +67,7 @@ datos/
                   riesgo_caida_enero_2026.csv    riesgo de caída por cantón (02)
                   regresion_control_2025.csv     ventas reales y esperadas 2025 (03)
                   reglas_asociacion_guayas_g.csv reglas de asociación seleccionadas (05)
-notebooks/      cuadernos 01 a 05
+notebooks/      cuadernos 01 a 05 (proyecto) y 06 a 07 (prácticas 6 y 7)
 herramientas/   preparar_geo.py (une los límites geográficos con los nombres del SRI)
 ```
 
