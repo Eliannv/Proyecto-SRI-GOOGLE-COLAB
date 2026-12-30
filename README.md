@@ -10,7 +10,7 @@ Universidad Técnica de Machala · Tecnologías de la Información · Inteligenc
 
 </div>
 
-**Docente:** Ing. Bertha Eugenia Mazón Olivo, Mg.
+**Docente:** Ing. Bertha Eugenia Mazón Olivo, Mg.<br>
 **Integrantes:** Amangandi Maldonado Alex Moises · Carreño Ramón Pedro Jeanpierre · Olmedo Chica Rodrigo Isaac · Valarezo Guamán Kevin Elian
 
 ## Qué hace el proyecto
