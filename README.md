@@ -39,6 +39,7 @@ Se abren en Google Colab con un clic. Luego, *Entorno de ejecución → Ejecutar
 
 | N.º | Cuaderno | Contenido | Abrir |
 |---|---|---|---|
+| **00** | **Proyecto final** | Lo más importante de todo: data marts, KPI, análisis, pronóstico, riesgo y **dashboard interactivo** | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/00_PROYECTO_FINAL_SRI_Guayas.ipynb) |
 | 01 | CRISP-DM | Negocio, datos, limpieza, correlación, regresión lineal, mapas, barras, pirámides y respuestas a las preguntas | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/01_CRISP_DM_SRI_Guayas.ipynb) |
 | 02 | Clasificación | Riesgo de que las ventas de un cantón caigan (Random Forest y otros 6 algoritmos) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/02_Supervisado_Clasificacion_SRI.ipynb) |
 | 03 | Regresión | Ventas esperadas de cada cantón y alertas de control (10 algoritmos) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/03_Supervisado_Regresion_SRI.ipynb) |
@@ -47,6 +48,16 @@ Se abren en Google Colab con un clic. Luego, *Entorno de ejecución → Ejecutar
 | 05 | Asociación | Reglas de asociación con Apriori: soporte, confianza y lift | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/05_Asociacion_SRI.ipynb) |
 
 Los cuadernos 06 y 07 son [prácticas de la asignatura](#prácticas-de-la-asignatura) con los mismos datos.
+
+Cada gráfico plantea antes la **pregunta que responde** y después el **resultado obtenido**.
+
+### Dashboard del proyecto final
+
+Siete páginas (resumen, evolución, cantones, comercio exterior, pronóstico, riesgo y alertas, y data marts) con filtros de cantón, variable, período y modelo. Los KPI se calculan con SQL sobre dos data marts en SQLite.
+
+![Página de resumen del dashboard del proyecto final](docs/img/proyecto_resumen.png)
+
+![Página de comercio exterior](docs/img/proyecto_comercio_exterior.png)
 
 ## Metodología: CRISP-DM
 
@@ -129,21 +140,21 @@ Yaguachi vendió un 21 % menos de lo que el modelo esperaba en 2025 y Balao, un 
 ## Estructura del repositorio
 
 ```
-notebooks/      cuadernos 01 a 05 y 08 (proyecto), 06 y 07 (prácticas)
+notebooks/      cuaderno 00 (proyecto final), 01 a 05 y 08 (detalle), 06 y 07 (prácticas)
 datos/
   sri/          CSV originales del SRI 2023, 2024 y 2025 y su diccionario
   geo/          límites de los cantones
   procesados/   resultados de los cuadernos: datos limpios, pronósticos, riesgo, alertas y reglas
 docs/img/       figuras de este README, extraídas de los cuadernos
-herramientas/   preparar_geo.py (mapa) e imagenes_readme.py (figuras)
+herramientas/   preparar_geo.py (mapa), imagenes_readme.py (figuras del README) y figuras_articulo.py (figuras del artículo)
 ```
 
 ## Prácticas de la asignatura
 
 | Práctica | Contenido | Abrir |
 |---|---|---|
-| 7.3-06 | No supervisado: correlación, clustering, componentes principales y asociación | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/06_Practica6_Mineria_Descriptiva_SRI.ipynb) |
-| 7.3-07 | Supervisado: 8 modelos en Python y 2 en R, y modelo empaquetado (.pkl) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/07_Practica7_Mineria_Predictiva_SRI.ipynb) |
+| 7.3-06 | No supervisado: evolución y comercio exterior, correlación, clustering, componentes principales y asociación | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/06_Practica6_Mineria_Descriptiva_SRI.ipynb) |
+| 7.3-07 | Supervisado: clasificación (8 modelos en Python y 2 en R), regresión de ventas y series de tiempo con filtros | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/07_Practica7_Mineria_Predictiva_SRI.ipynb) |
 
 ## Fuentes de datos
 
