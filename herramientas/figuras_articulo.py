@@ -88,15 +88,15 @@ for a,q,l in((ax[0],c.iloc[:1],530),(ax[1],c.iloc[1:],106)):
     a.xaxis.set_major_formatter(FuncFormatter(lambda v,_:es(abs(v),0)))
     for i,(e1,i1) in enumerate(zip(q[E],q[I])): a.text(-e1-l*.008,i,es(e1),ha='right',va='center',fontsize=8);a.text(i1+l*.008,i,es(i1),ha='left',va='center',fontsize=8)
 ax[1].legend(loc='lower right');ax[1].set_xlabel('Millones de UP por mes (Guayaquil usa una escala propia)');save(5)
-# 6
-co=['VENTAS_NETAS_TARIFA_GRAVADA','VENTAS_NETAS_TARIFA_0',E,'COMPRAS_NETAS_TARIFA_GRAVADA','COMPRAS_NETAS_TARIFA_0',I,'COMPRAS_RISE',C,V];na=['Ventas gravadas','Ventas tarifa 0 %','Exportaciones','Compras gravadas','Compras tarifa 0 %','Importaciones','Compras RISE','Total compras','Total ventas']
-fig,ax=plt.subplots(1,2,figsize=(W,3.85));fig.subplots_adjust(.185,.285,.915,.94,wspace=.03)
+# 6: solo totales, sin sus componentes; tres decimales para no redondear 0,999 a 1
+co=[V,C,E,I,'COMPRAS_RISE'];na=['Ventas','Compras','Exportaciones','Importaciones','Compras RISE'];nv=len(co)
+fig,ax=plt.subplots(1,2,figsize=(W,2.95));fig.subplots_adjust(.145,.25,.915,.92,wspace=.05)
 for a,me,t in((ax[0],'pearson','Pearson'),(ax[1],'spearman','Spearman')):
-    r=d[co].corr(me).values;im=a.imshow(np.where(np.triu(np.ones((9,9)),1),np.nan,r),cmap=blu,vmin=.4,vmax=1);a.grid(False);a.set_title(t)
-    for i in range(9):
-        for j in range(i+1): a.text(j,i,es(r[i,j],2),ha='center',va='center',fontsize=7,color='w' if r[i,j]>.75 else INK)
-    a.set_xticks(range(9),na,rotation=90);a.tick_params(length=0,labelsize=7.8);[z.set_visible(False) for z in a.spines.values()]
-ax[0].set_yticks(range(9),na);ax[1].set_yticks([]);cb=fig.colorbar(im,cax=fig.add_axes([.935,.4,.016,.4]));cb.outline.set_visible(False);cb.ax.yaxis.set_major_formatter(F(1));save(6)
+    r=d[co].corr(me).values;im=a.imshow(np.where(np.triu(np.ones((nv,nv)),1),np.nan,r),cmap=blu,vmin=.4,vmax=1);a.grid(False);a.set_title(t)
+    for i in range(nv):
+        for j in range(i+1): a.text(j,i,'1' if i==j else es(np.floor(r[i,j]*1000)/1000 if r[i,j]>.9995 else r[i,j],3),ha='center',va='center',fontsize=8.5,color='w' if r[i,j]>.75 else INK)
+    a.set_xticks(range(nv),na,rotation=35,ha='right',rotation_mode='anchor');a.tick_params(length=0,labelsize=8);[z.set_visible(False) for z in a.spines.values()]
+ax[0].set_yticks(range(nv),na);ax[1].set_yticks([]);cb=fig.colorbar(im,cax=fig.add_axes([.935,.3,.016,.55]));cb.outline.set_visible(False);cb.ax.yaxis.set_major_formatter(F(1));save(6)
 # 7
 fig,ax=plt.subplots(1,2,figsize=(W,2.6),layout='constrained');x,y=d[C]/1e6,d[V]/1e6
 for a in ax:a.scatter(x,y,s=9,color=B,alpha=.45,lw=0,label='Un cantón en un mes')
