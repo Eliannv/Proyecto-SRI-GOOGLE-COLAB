@@ -1,83 +1,160 @@
-# Proyecto SRI · Google Colab
+<div align="center">
 
-**Compras y ventas de las empresas comerciales de la provincia Guayas reportadas en el SRI, 2023–2025: minería de datos con la metodología CRISP-DM**
+# Compras y ventas de las empresas comerciales de Guayas reportadas en el SRI, 2023–2025
 
-**Universidad Técnica de Machala** · Inteligencia de Negocios · 7.º semestre "A"
+**Minería de datos con la metodología CRISP-DM en Google Colab**
+
+Universidad Técnica de Machala · Tecnologías de la Información · Inteligencia de Negocios · 7.º semestre "A"
+
+![Dashboard del sector comercial de Guayas](docs/img/dashboard.png)
+
+</div>
+
 **Docente:** Ing. Bertha Eugenia Mazón Olivo, Mg.
 **Integrantes:** Amangandi Maldonado Alex Moises · Carreño Ramón Pedro Jeanpierre · Olmedo Chica Rodrigo Isaac · Valarezo Guamán Kevin Elian
 
-## Alcance
+## Qué hace el proyecto
 
-Es el mismo alcance del artículo del primer parcial (data marts con HEFESTO, PostgreSQL, Pentaho y Power BI):
+La **Cámara de Comercio de Guayaquil** necesita decidir qué períodos comparar en sus reportes y qué cantones examinar con detalle. Este proyecto le responde con datos abiertos del SRI: describe qué pasó con las ventas y compras, **pronostica 2026** y señala **qué cantones tienen riesgo de vender menos**.
 
-- **Provincia:** Guayas, sus 25 cantones.
-- **Sector:** G de la CIIU 4.0, comercio al por mayor y al por menor.
-- **Período:** enero 2023 – diciembre 2025.
-- **Registros:** 900, uno por cantón y mes.
+| | |
+|---|---|
+| **Ámbito** | Provincia del Guayas, 25 cantones |
+| **Sector** | G de la CIIU 4.0: comercio al por mayor y al por menor |
+| **Período** | Enero de 2023 a diciembre de 2025 (36 meses) |
+| **Registros** | 900: uno por cantón y mes |
+| **Unidad** | UP, unidad publicada por el SRI, en valores nominales |
 
-Los montos están en **UP** (unidad publicada por el SRI), en valores nominales. El cuaderno 01 reproduce los **33 valores** de la Tabla 18 del artículo.
+### Resultados principales
 
-## Tipo de aprendizaje: supervisado
+- Las ventas crecieron **4,97 % en 2024 y 10,31 % en 2025**. Diciembre y junio son siempre los meses más altos.
+- Para 2026 se pronostican **44.644 millones de UP, un 9,0 % más** que en 2025.
+- **Guayaquil concentra el 79 %** de las ventas; con Samborondón y Durán suman el 92 %.
+- Guayaquil importa más de lo que exporta. **Durán, Samborondón y Yaguachi** hacen lo contrario.
+- **Simón Bolívar** es el cantón con más riesgo de vender menos en enero de 2026.
 
-El proyecto usa **aprendizaje supervisado**. Las dos decisiones de la organización destinataria (Cámara de Comercio de Guayaquil) tienen una respuesta que se puede comprobar en los datos:
+## Cuadernos del proyecto
 
-- **¿Caerán las ventas de un cantón frente al mismo mes del año anterior?** → clasificación.
-- **¿Cuánto debería vender un cantón en un mes?** → regresión.
-
-Los modelos se entrenan con 2024 y se evalúan con 2025, un año que no vieron. El aprendizaje no supervisado solo podría agrupar 25 cantones, y esos grupos no se pueden validar contra un resultado conocido.
-
-## Técnica de asociación (cuaderno 05)
-
-Como complemento descriptivo, el cuaderno 05 aplica **reglas de asociación con el algoritmo Apriori**. Cada transacción es un cantón en un mes (575), y sus ítems son 8 condiciones tomadas de los indicadores del artículo (K1, K2, I4, tamaño, trimestre, importaciones y tarifa 0 %). Programa paso a paso las fórmulas de **soporte, confianza, lift, leverage, convicción y mejora** y el propio algoritmo Apriori, y comprueba los resultados con `mlxtend` (Apriori y FP-Growth). Las reglas se buscan con 2024 y se comprueban con 2025.
-
-Resultado principal: cuando las compras de un cantón caen frente al año anterior, sus ventas también caen en el 64,9 % de los casos, 2,8 veces la probabilidad general (lift 2,83).
-
-## Prácticas de la asignatura
-
-| Práctica | Cuaderno | Contenido | Abrir |
-|---|---|---|---|
-| 7.3-06 | `06_Practica6_Mineria_Descriptiva_SRI.ipynb` | **Aprendizaje no supervisado:** correlación de Pearson, Kendall y Spearman; clustering jerárquico, K-means, K-medoids y DBSCAN; componentes principales y reglas de asociación con los 21 sectores económicos de Guayas | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/06_Practica6_Mineria_Descriptiva_SRI.ipynb) |
-| 7.3-07 | `07_Practica7_Mineria_Predictiva_SRI.ipynb` | **Aprendizaje supervisado:** clasificación del riesgo de caída de ventas con 8 modelos en Python y 2 en R, comparación de métricas, modelo empaquetado (.pkl) y ejemplos de predicción | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/07_Practica7_Mineria_Predictiva_SRI.ipynb) |
-
-Son cuadernos independientes: cada uno se abre en Colab y se ejecuta completo con *Entorno de ejecución → Ejecutar todo*.
-
-## Cuadernos (ejecutar en este orden)
+Se abren en Google Colab con un clic. Luego, *Entorno de ejecución → Ejecutar todo*. No hay que subir archivos: los datos se descargan de este repositorio.
 
 | N.º | Cuaderno | Contenido | Abrir |
 |---|---|---|---|
-| 01 | `01_CRISP_DM_SRI_Guayas.ipynb` | Las 6 fases de CRISP-DM: preguntas P1–P14, comprensión y preparación de los datos (limpieza, imputación, correlación, atípicos), regresión lineal, series de tiempo y pronóstico 2026, y despliegue (series, barras, mapas de los cantones de Guayas) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/01_CRISP_DM_SRI_Guayas.ipynb) |
-| 02 | `02_Supervisado_Clasificacion_SRI.ipynb` | **Clasificación:** riesgo de que las ventas de un cantón caigan frente al mismo mes del año anterior (7 algoritmos, SMOTE, GridSearchCV, riesgo para enero de 2026) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/02_Supervisado_Clasificacion_SRI.ipynb) |
-| 03 | `03_Supervisado_Regresion_SRI.ipynb` | **Regresión:** ventas esperadas de cada cantón en cada mes (10 algoritmos, incluido SVR, regla de una desviación estándar, GridSearchCV) y alertas de control de 2025 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/03_Supervisado_Regresion_SRI.ipynb) |
-| 04 | `04_Dashboard_SRI.ipynb` | **Dashboard interactivo:** filtros por cantón, fechas e indicador; vistas rápidas P1–P14; mapa de Guayas y resultados de los dos modelos | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/04_Dashboard_SRI.ipynb) |
-| 05 | `05_Asociacion_SRI.ipynb` | **Técnica de asociación:** reglas de asociación con Apriori, fórmulas de soporte, confianza, lift, leverage, convicción y mejora; comprobación con mlxtend y estabilidad 2024 → 2025 | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/05_Asociacion_SRI.ipynb) |
+| 01 | CRISP-DM | Negocio, datos, limpieza, correlación, regresión lineal, mapas, barras, pirámides y respuestas a las preguntas | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/01_CRISP_DM_SRI_Guayas.ipynb) |
+| 02 | Clasificación | Riesgo de que las ventas de un cantón caigan (Random Forest y otros 6 algoritmos) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/02_Supervisado_Clasificacion_SRI.ipynb) |
+| 03 | Regresión | Ventas esperadas de cada cantón y alertas de control (10 algoritmos) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/03_Supervisado_Regresion_SRI.ipynb) |
+| 08 | **Series de tiempo con filtros** | Pronóstico de ventas, compras, exportaciones o importaciones para cualquier cantón: ARIMA, SARIMA, Holt-Winters y Random Forest | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/08_Series_de_Tiempo_SRI.ipynb) |
+| 04 | **Dashboard interactivo** | Filtros por cantón, fechas e indicador, con los resultados de los modelos | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/04_Dashboard_SRI.ipynb) |
+| 05 | Asociación | Reglas de asociación con Apriori: soporte, confianza y lift | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/05_Asociacion_SRI.ipynb) |
 
-**En Colab:** *Entorno de ejecución → Ejecutar todo*. No hace falta subir archivos: los datos se descargan de este repositorio. Como las salidas de cada cuaderno ya están en `datos/procesados/`, cualquier cuaderno se puede abrir y ejecutar por separado.
+Los cuadernos 06 y 07 son [prácticas de la asignatura](#prácticas-de-la-asignatura) con los mismos datos.
 
-## Estructura
+## Metodología: CRISP-DM
+
+```mermaid
+flowchart LR
+    A["1 · Negocio<br/>15 preguntas"] --> B["2 · Datos<br/>3 archivos del SRI"]
+    B --> C["3 · Preparación<br/>900 registros limpios"]
+    C --> D["4 · Modelado<br/>regresión, series de tiempo,<br/>clasificación, asociación"]
+    D --> E["5 · Evaluación<br/>prueba con 2025"]
+    E --> F["6 · Despliegue<br/>dashboard y pronósticos"]
+    E -. ajustes .-> C
+```
+
+Los modelos aprenden con 2023–2024 y se prueban con **2025, un año que no vieron**.
+
+## Variables de entrada y de salida
+
+La **salida** es lo que el modelo predice. Las **entradas** son los datos que usa para lograrlo.
+
+| Modelo | Salida | Entradas | Error o acierto en 2025 |
+|---|---|---|---|
+| Series de tiempo (SARIMA) | **una** variable: ventas, compras, exportaciones o importaciones | valores pasados de la misma variable, por año y mes | error medio (MAPE) de 5,62 % en ventas de Guayas |
+| Clasificación (Random Forest) | ¿caen las ventas? sí o no | variaciones recientes, compras/ventas, tamaño del cantón y mes | la lista de los 5 cantones de más riesgo acierta el 45 %; al azar sería 23,7 % |
+| Regresión (Lasso) | ventas esperadas del cantón | compras, importaciones, ventas del año anterior, mes y grupo de cantones | error mediano de 6,7 % |
+
+## Preguntas de negocio y gráficos que las responden
+
+### ¿Cuánto se venderá en 2026? (P2)
+
+Se compararon seis modelos. **SARIMA** fue el que menos se equivocó en 2025, seguido de Random Forest. El máximo de 2026 sería en diciembre y el mínimo en febrero.
+
+![Pronóstico de ventas de 2026](docs/img/pronostico.png)
+
+![Prueba de los modelos con 2025](docs/img/prueba_modelos.png)
+
+Con el panel del cuaderno 08 se repite el pronóstico para **cualquier cantón y variable**:
+
+![Panel de pronósticos con filtros](docs/img/panel_pronosticos.png)
+
+### ¿Cuánto se exporta e importa, y qué cantones lo concentran? (P15)
+
+En promedio se exportan **497 millones de UP al mes** y se importan **523**. Las exportaciones subieron un 44 % entre 2023 y 2025.
+
+![Promedio mensual de exportaciones e importaciones](docs/img/promedios_comercio_exterior.png)
+
+En la pirámide, Guayaquil se inclina hacia las importaciones; Durán, Samborondón y Yaguachi, hacia las exportaciones.
+
+![Pirámide de exportaciones e importaciones por cantón](docs/img/piramide_comercio_exterior.png)
+
+### ¿Qué relación hay entre compras y ventas? (P12)
+
+Es casi proporcional: si un cantón compra un 10 % más, vende cerca de un 10 % más. Los puntos alejados de la recta son meses para examinar.
+
+![Regresión lineal entre compras y ventas](docs/img/regresion.png)
+
+### ¿Qué cantones venden más y cuáles crecen o caen? (P4 a P8)
+
+El mapa de la izquierda muestra las ventas de 2025; el de la derecha, su cambio frente a 2024. Balzar y Santa Lucía son los que más caen.
+
+![Mapas de ventas y variación por cantón](docs/img/mapa.png)
+
+### ¿Cómo cambia cada mes frente al año anterior? (P3 y P9)
+
+Solo dos meses cayeron, enero y junio de 2024. Todos los meses de 2025 crecieron.
+
+![Variación interanual mensual](docs/img/variacion_mensual.png)
+
+### ¿Qué cantones tienen más riesgo de vender menos? (P13)
+
+Probabilidad de que las ventas de enero de 2026 sean menores que las de enero de 2025, según Random Forest.
+
+![Riesgo de caída en enero de 2026](docs/img/riesgo.png)
+
+### ¿Qué cantones vendieron distinto de lo esperado? (P14)
+
+Yaguachi vendió un 21 % menos de lo que el modelo esperaba en 2025 y Balao, un 20 % más.
+
+![Ventas reales frente a esperadas en 2025](docs/img/real_esperado.png)
+
+## Estructura del repositorio
 
 ```
+notebooks/      cuadernos 01 a 05 y 08 (proyecto), 06 y 07 (prácticas)
 datos/
-  sri/          CSV originales del SRI 2023, 2024 y 2025 y el diccionario de datos
-  geo/          límites de los cantones (guayas_cantones.geojson) y archivos del Ecuador de los que se obtiene
-  procesados/   salidas de los cuadernos:
-                  guayas_g_limpio.csv            900 registros limpios (cuaderno 01)
-                  serie_mensual_guayas_g.csv     serie mensual de ventas (01)
-                  pronostico_guayas_g_2026.csv   pronóstico 2026, modelos A y B (01)
-                  clasificacion_prueba_2025.csv  predicciones de la prueba 2025 (02)
-                  riesgo_caida_enero_2026.csv    riesgo de caída por cantón (02)
-                  regresion_control_2025.csv     ventas reales y esperadas 2025 (03)
-                  reglas_asociacion_guayas_g.csv reglas de asociación seleccionadas (05)
-notebooks/      cuadernos 01 a 05 (proyecto) y 06 a 07 (prácticas 6 y 7)
-herramientas/   preparar_geo.py (une los límites geográficos con los nombres del SRI)
+  sri/          CSV originales del SRI 2023, 2024 y 2025 y su diccionario
+  geo/          límites de los cantones
+  procesados/   resultados de los cuadernos: datos limpios, pronósticos, riesgo, alertas y reglas
+docs/img/       figuras de este README, extraídas de los cuadernos
+herramientas/   preparar_geo.py (mapa) e imagenes_readme.py (figuras)
 ```
+
+## Prácticas de la asignatura
+
+| Práctica | Contenido | Abrir |
+|---|---|---|
+| 7.3-06 | No supervisado: correlación, clustering, componentes principales y asociación | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/06_Practica6_Mineria_Descriptiva_SRI.ipynb) |
+| 7.3-07 | Supervisado: 8 modelos en Python y 2 en R, y modelo empaquetado (.pkl) | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Eliannv/Proyecto-SRI-GOOGLE-COLAB/blob/main/notebooks/07_Practica7_Mineria_Predictiva_SRI.ipynb) |
 
 ## Fuentes de datos
 
-- **SRI, Ventas y compras (formulario 104)**, Portal de Datos Abiertos Ecuador, licencia CC-BY-4.0: <https://datosabiertos.gob.ec/dataset/?organization=sri-servicio-de-rentas-internas>. Los CSV son copias exactas de la edición descargada el 4/10/2026; el cuaderno 01 lo verifica con su huella SHA-256.
-- **geoBoundaries** (Runfola et al., 2020): provincias (CC0 1.0) y cantones del Ecuador (INEC / OCHA ROLAC, CC BY 3.0 IGO). `herramientas/preparar_geo.py` extrae de ellos los 25 cantones de Guayas.
+- **SRI, Ventas y compras (formulario 104)**, Portal de Datos Abiertos Ecuador, licencia CC BY 4.0: <https://datosabiertos.gob.ec/dataset/?organization=sri-servicio-de-rentas-internas>. Los CSV son copias exactas de la edición descargada el 4 de octubre de 2026; el cuaderno 01 lo comprueba con su huella SHA-256.
+- **geoBoundaries** (Runfola et al., 2020): límites de los cantones (INEC / OCHA ROLAC, CC BY 3.0 IGO).
 
-## Requisitos (si se ejecuta fuera de Colab)
+## Ejecutar fuera de Colab
 
 ```
+git clone https://github.com/Eliannv/Proyecto-SRI-GOOGLE-COLAB.git
 pip install -r requirements.txt
 ```
+
+Orden de ejecución: 01 → 02 → 03 → 08 → 04 → 05.
